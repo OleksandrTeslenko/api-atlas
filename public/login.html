@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uk" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>API Atlas — вхід</title>
+    <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <script>
+        document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('atlas.theme') || 'light');
+        document.documentElement.classList.add('is-loading');
+    </script>
+    <noscript><style>html.is-loading body { opacity: 1; }</style></noscript>
+    <link rel="preload" as="image" href="assets/img/background.png">
+    <link rel="preload" as="image" href="assets/img/logo.png">
+    <link rel="preload" as="font" type="font/woff" href="assets/fonts/inter/Inter-Regular.woff" crossorigin>
+    <link rel="preload" as="font" type="font/woff" href="assets/fonts/inter/Inter-SemiBold.woff" crossorigin>
+    <link href="assets/css/base/fonts.css" rel="stylesheet">
+    <link href="assets/css/base/base.css" rel="stylesheet">
+    <link href="assets/css/components/dropdown.css" rel="stylesheet">
+    <link href="assets/css/components/notice.css" rel="stylesheet">
+    <link href="assets/css/components/modal.css" rel="stylesheet">
+    <link href="assets/css/pages/login.css" rel="stylesheet">
+</head>
+<body>
+    <div class="bg" aria-hidden="true"></div>
+
+    <div class="page">
+        <section class="login-left">
+            <div class="login-hero">
+                <h1><img src="assets/img/logo.png" alt=""><span>API Atlas</span></h1>
+                <h2 data-lang-text="hero_title"></h2>
+                <span class="hero-line"></span>
+                <p data-lang-text="hero_text"></p>
+            </div>
+        </section>
+
+        <section class="login-right">
+            <form class="login-card" id="loginForm" novalidate>
+                <div class="card-head">
+                    <div>
+                        <h2 data-lang-text="welcome"></h2>
+                        <p data-lang-text="welcome_text"></p>
+                    </div>
+
+                    <div class="card-tools">
+                        <div class="dd dd-compact" id="langSelect">
+                            <button type="button" class="dd-toggle" aria-haspopup="listbox" aria-expanded="false" data-lang-title="language">
+                                <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#globe"></use></svg>
+                                <span class="dd-label"></span>
+                                <svg class="icon dd-caret" aria-hidden="true"><use href="assets/img/icons.svg#chevron-down"></use></svg>
+                            </button>
+                            <ul class="dd-menu" role="listbox"></ul>
+                        </div>
+
+                        <div class="theme-switch" id="themeSwitch">
+                            <button type="button" data-theme="light" data-lang-title="theme_light"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#sun"></use></svg></button>
+                            <button type="button" data-theme="dark" data-lang-title="theme_dark"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#moon"></use></svg></button>
+                        </div>
+                    </div>
+                </div>
+
+                <label class="form-label" data-lang-text="select_project"></label>
+                <div class="field field-first" id="projectField">
+                    <div class="dd" id="projectSelect">
+                        <button type="button" class="dd-toggle" aria-haspopup="listbox" aria-expanded="false">
+                            <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#box"></use></svg>
+                            <span class="dd-label"></span>
+                            <svg class="icon dd-caret" aria-hidden="true"><use href="assets/img/icons.svg#chevron-down"></use></svg>
+                        </button>
+                        <ul class="dd-menu" role="listbox"></ul>
+                    </div>
+                </div>
+
+                <div class="field" id="loginField">
+                    <svg class="icon field-icon" aria-hidden="true"><use href="assets/img/icons.svg#user"></use></svg>
+                    <input type="text" id="loginInput" name="login" autocomplete="username" data-lang-ph="login_ph">
+                </div>
+
+                <div class="field" id="passwordField">
+                    <svg class="icon field-icon" aria-hidden="true"><use href="assets/img/icons.svg#lock"></use></svg>
+                    <input type="password" id="passwordInput" name="password" autocomplete="current-password" data-lang-ph="password_ph">
+                    <button type="button" class="field-eye" id="togglePassword" data-lang-title="show_password">
+                        <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#eye"></use></svg>
+                    </button>
+                </div>
+
+                <div class="form-row">
+                    <label class="check">
+                        <input type="checkbox" id="rememberInput">
+                        <span class="check-box"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg></span>
+                        <span data-lang-text="remember"></span>
+                    </label>
+                    <a class="link-muted" href="#" data-lang-text="forgot" hidden></a>
+                </div>
+
+                <button type="submit" class="btn-login" id="loginButton">
+                    <span class="btn-text" data-lang-text="sign_in"></span>
+                    <span class="btn-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"></use></svg></span>
+                </button>
+            </form>
+        </section>
+    </div>
+
+    <footer class="login-footer">
+        <div class="footer-info">
+            <span class="footer-brand"><img src="assets/img/logo.png" alt="">API Atlas</span>
+            <span class="footer-sep"></span>
+            <span id="appVersion">v0.1.0</span>
+            <span class="footer-sep footer-sep-copy"></span>
+            <span class="footer-copy">© <span id="appYear"></span>. <span data-lang-text="rights"></span></span>
+        </div>
+
+        <div class="footer-links">
+            <a href="guide.html?from=login" data-lang-text="footer_docs"></a>
+            <span class="footer-sep"></span>
+            <button type="button" id="openSupport" data-lang-text="footer_support"></button>
+        </div>
+    </footer>
+
+    <div class="overlay" id="welcomeOverlay" role="status" aria-live="polite">
+        <div class="modal-card">
+            <div class="welcome-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg></div>
+            <h3 data-lang-text="signed_title"></h3>
+            <p data-lang-text="signed_text"></p>
+        </div>
+    </div>
+
+    <div class="overlay" id="supportOverlay" role="dialog" aria-modal="true" aria-labelledby="supportTitle">
+        <div class="modal-card support-card">
+            <button type="button" class="modal-close" id="closeSupport" data-lang-title="close">
+                <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#close"></use></svg>
+            </button>
+            <h3 id="supportTitle" data-lang-text="support_title"></h3>
+            <p data-lang-text="support_text"></p>
+
+            <ul class="support-list">
+                <li>
+                    <a class="support-item" id="supportPhone" href="#">
+                        <span class="support-ico"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#phone"></use></svg></span>
+                        <span><small data-lang-text="support_phone"></small><b></b></span>
+                    </a>
+                </li>
+                <li>
+                    <a class="support-item" id="supportEmail" href="#">
+                        <span class="support-ico"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#mail"></use></svg></span>
+                        <span><small data-lang-text="support_email"></small><b></b></span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="notices" id="notices" aria-live="polite"></div>
+
+    <script src="assets/vendor/jquery/jquery-3.6.1.min.js"></script>
+    <script src="assets/js/lang/login.lang.js"></script>
+    <script src="assets/js/mock/docs.mock.js"></script>
+    <script src="assets/js/common/store.js"></script>
+    <script src="assets/js/pages/login.js"></script>
+</body>
+</html>

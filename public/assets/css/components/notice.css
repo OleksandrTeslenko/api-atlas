@@ -1,0 +1,55 @@
+/* ------------ NOTICES (помилки) ------------ */
+
+.notices {
+    position: fixed;
+    top: calc(var(--header-height, 0px) + 20px);
+    right: 20px;
+    z-index: 2000;
+    display: flex;
+    max-width: calc(100vw - 40px);
+    flex-direction: column;
+    gap: 10px;
+}
+
+.notice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 280px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border-left: 4px solid var(--danger);
+    background: var(--menu-bg);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    color: var(--text);
+    animation: notice-in .3s var(--ease);
+}
+
+.notice .icon {
+    width: 22px;
+    height: 22px;
+    color: var(--danger);
+}
+
+.notice.hide {
+    opacity: 0;
+    transform: translateX(20px);
+    transition: opacity .3s, transform .3s;
+}
+
+@keyframes notice-in {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+}
+
+.notice-success {
+    border-left-color: var(--success);
+}
+
+.notice-success .icon {
+    color: var(--success);
+}

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="uk" data-bs-theme="light" data-title-uk="API Atlas — Керівництво користувача" data-title-en="API Atlas — User Guide">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>API Atlas — Керівництво користувача</title>
+    <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <script>
+        document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('atlas.theme') || 'light');
+        document.documentElement.setAttribute('lang', localStorage.getItem('atlas.lang') || 'uk');
+    </script>
+    <link href="assets/css/base/fonts.css" rel="stylesheet">
+    <link href="assets/css/base/base.css" rel="stylesheet">
+    <link href="assets/css/components/dropdown.css" rel="stylesheet">
+    <link href="assets/css/pages/guide.css" rel="stylesheet">
+</head>
+<body>
+    <header class="guide-header">
+        <a class="guide-brand" href="login.html"><img src="assets/img/logo.png" alt="">API Atlas</a>
+        <span class="guide-doc"><span class="l-uk">Керівництво користувача</span><span class="l-en">User Guide</span></span>
+
+        <div class="guide-tools">
+            <a class="guide-btn" id="guideBack" href="login.html"><span class="l-uk"></span><span class="l-en"></span></a>
+            <div class="dd dd-compact" id="langSelect">
+                <button type="button" class="dd-toggle" aria-haspopup="listbox" aria-expanded="false">
+                    <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#globe"></use></svg>
+                    <span class="dd-label"></span>
+                    <svg class="icon dd-caret" aria-hidden="true"><use href="assets/img/icons.svg#chevron-down"></use></svg>
+                </button>
+                <ul class="dd-menu" role="listbox"></ul>
+            </div>
+            <button type="button" class="guide-btn" id="guideTheme" aria-label="Theme">
+                <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#moon"></use></svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="guide-wrap">
+        <nav class="guide-toc" aria-label="Contents">
+            <b><span class="l-uk">Зміст</span><span class="l-en">Contents</span></b>
+            <a href="#purpose"><span class="l-uk">Призначення системи</span><span class="l-en">Purpose</span></a>
+            <a href="#roles"><span class="l-uk">Ролі користувачів</span><span class="l-en">User roles</span></a>
+            <a href="#signin"><span class="l-uk">Вхід у систему</span><span class="l-en">Signing in</span></a>
+            <a href="#navigation"><span class="l-uk">Навігація документацією</span><span class="l-en">Navigating the documentation</span></a>
+            <a href="#method"><span class="l-uk">Сторінка API-методу</span><span class="l-en">The API method page</span></a>
+            <a href="#links"><span class="l-uk">Посилання</span><span class="l-en">Links</span></a>
+            <a href="#settings"><span class="l-uk">Мова та тема</span><span class="l-en">Language and theme</span></a>
+            <a href="#pdf"><span class="l-uk">Експорт у PDF</span><span class="l-en">PDF export</span></a>
+            <a href="#rights"><span class="l-uk">Права та обмеження</span><span class="l-en">Permissions and limits</span></a>
+            <a href="#security"><span class="l-uk">Безпека</span><span class="l-en">Security</span></a>
+            <a href="#support"><span class="l-uk">Підтримка</span><span class="l-en">Support</span></a>
+            <a href="#roadmap"><span class="l-uk">Подальший розвиток</span><span class="l-en">Roadmap</span></a>
+        </nav>
+
+        <main class="guide-article">
+            <div class="guide-title">
+                <h1><span class="l-uk">API Atlas. Керівництво користувача</span><span class="l-en">API Atlas. User Guide</span></h1>
+                <p class="l-uk">Вебплатформа для публікації та перегляду технічної документації API. Документ призначений для користувачів із роллю «Viewer» (клієнтів), які працюють з уже опублікованою документацією.</p>
+                <p class="l-en">A web platform for publishing and reading technical API documentation. This document is intended for users with the Viewer role (clients) who work with published documentation.</p>
+
+                <div class="guide-meta">
+                    <div><small class="l-uk">Продукт</small><small class="l-en">Product</small><b>API Atlas</b></div>
+                    <div><small class="l-uk">Версія продукту</small><small class="l-en">Product version</small><b>v0.1.0</b></div>
+                    <div><small class="l-uk">Роль читача</small><small class="l-en">Reader role</small><b>Viewer</b></div>
+                    <div><small class="l-uk">Мови інтерфейсу</small><small class="l-en">Interface languages</small><b>UA, EN</b></div>
+                </div>
+            </div>
+
+            <section class="guide-section" id="purpose">
+                <h2><span class="l-uk">Призначення системи</span><span class="l-en">Purpose</span></h2>
+                <div class="l-uk">
+                    <p>API Atlas збирає в одному місці актуальну документацію до API вашого постачальника: розділи, групи методів, окремі методи, інформаційні сторінки, описи параметрів і полів, приклади запитів та відповідей у форматах JSON і XML.</p>
+                    <p>Система дозволяє швидко знайти потрібний метод, зрозуміти формат даних і передати колегам пряме посилання на конкретну сторінку.</p>
+                </div>
+                <div class="l-en">
+                    <p>API Atlas brings the up-to-date documentation of your provider's API into one place: sections, method groups, individual methods, information pages, parameter and field descriptions, and request and response examples in JSON and XML.</p>
+                    <p>The system helps you find the right method quickly, understand the data format and share a direct link to a specific page with colleagues.</p>
+                </div>
+            </section>
+
+            <section class="guide-section" id="roles">
+                <h2><span class="l-uk">Ролі користувачів</span><span class="l-en">User roles</span></h2>
+                <table class="guide-table">
+                    <thead>
+                        <tr>
+                            <th><span class="l-uk">Роль</span><span class="l-en">Role</span></th>
+                            <th><span class="l-uk">Призначення</span><span class="l-en">Purpose</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Administrator</b></td>
+                            <td><span class="l-uk">Повне керування системою: проєкти, користувачі, структура, публікація.</span><span class="l-en">Full system management: projects, users, structure, publishing.</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Editor</b></td>
+                            <td><span class="l-uk">Створення, редагування та публікація документації.</span><span class="l-en">Creating, editing and publishing documentation.</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Viewer</b></td>
+                            <td><span class="l-uk">Перегляд опублікованої документації. Ця роль описана в цьому керівництві.</span><span class="l-en">Reading published documentation. This is the role described in this guide.</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="guide-section" id="signin">
+                <h2><span class="l-uk">Вхід у систему</span><span class="l-en">Signing in</span></h2>
+                <div class="l-uk">
+                    <p>Доступ до документації мають лише авторизовані користувачі. На сторінці входу:</p>
+                    <ul>
+                        <li>оберіть API-проєкт зі списку;</li>
+                        <li>введіть логін і пароль, які надала ваша організація або постачальник API;</li>
+                        <li>за потреби увімкніть «Запам’ятати мене»: у браузері збережеться лише логін (пароль ніколи не зберігається), і при наступному відкритті сторінки поле логіну буде заповнене.</li>
+                    </ul>
+                    <div class="guide-note">Якщо ви не користуєтесь системою 2 години, сеанс завершується автоматично. Після цього потрібно увійти знову.</div>
+                </div>
+                <div class="l-en">
+                    <p>Only authorised users can access the documentation. On the sign-in page:</p>
+                    <ul>
+                        <li>choose an API project from the list;</li>
+                        <li>enter the login and password provided by your organisation or API provider;</li>
+                        <li>optionally turn on “Remember me”: only the login is stored in the browser (the password is never stored), and the login field is filled in next time you open the page.</li>
+                    </ul>
+                    <div class="guide-note">If you are inactive for 2 hours, the session ends automatically. You will need to sign in again.</div>
+                </div>
+            </section>
+
+            <section class="guide-section" id="navigation">
+                <h2><span class="l-uk">Навігація документацією</span><span class="l-en">Navigating the documentation</span></h2>
+                <div class="l-uk">
+                    <p>Ліворуч розташоване дерево навігації. Воно складається з розділів, груп методів, API-методів та інформаційних сторінок будь-якого рівня вкладеності.</p>
+                    <ul>
+                        <li>Гілки розгортаються й згортаються; стан дерева запам’ятовується.</li>
+                        <li>Активний пункт підсвічується, а всі його батьківські розділи розгортаються автоматично.</li>
+                        <li>Пошук знаходить розділ або метод за назвою, ключем, HTTP-методом чи шляхом.</li>
+                        <li>Ширину меню можна змінювати, а саме меню — приховати й показати знову. На мобільних пристроях воно відкривається поверх сторінки.</li>
+                    </ul>
+                    <h3>Стани пунктів меню</h3>
+                    <p>Користувач бачить лише опубліковані матеріали. Метод, який автор зараз оновлює, відображається сірим і недоступним для переходу з позначкою «Оновлюється». Після публікації він знову стає доступним. Чернетки та приховані елементи не відображаються.</p>
+                </div>
+                <div class="l-en">
+                    <p>The navigation tree is on the left. It consists of sections, method groups, API methods and information pages at any nesting level.</p>
+                    <ul>
+                        <li>Branches expand and collapse; the state of the tree is remembered.</li>
+                        <li>The active item is highlighted and all its parent sections expand automatically.</li>
+                        <li>Search finds a section or a method by name, key, HTTP method or path.</li>
+                        <li>The menu width can be changed, and the menu can be hidden and shown again. On mobile devices it opens over the page.</li>
+                    </ul>
+                    <h3>Menu item states</h3>
+                    <p>Users see published material only. A method that the author is currently updating appears greyed out, with no navigation, and is marked “Being updated”. After publication it becomes available again. Drafts and hidden items are not displayed.</p>
+                </div>
+            </section>
+
+            <section class="guide-section" id="method">
+                <h2><span class="l-uk">Сторінка API-методу</span><span class="l-en">The API method page</span></h2>
+                <div class="l-uk">
+                    <p>Усі методи мають однаковий вигляд, тому потрібну інформацію завжди легко знайти. Сторінка містить:</p>
+                    <ul>
+                        <li>назву, призначення, HTTP-метод та повну адресу (endpoint);</li>
+                        <li>Content-Type і тип авторизації;</li>
+                        <li>параметри запиту та таблицю полів: назва, тип, обов’язковість, опис, з виділенням вкладених об’єктів і масивів;</li>
+                        <li>приклад запиту, успішну відповідь і відповідь з помилкою у форматах JSON або XML із підсвічуванням синтаксису та кнопкою копіювання;</li>
+                        <li>перелік HTTP-статусів і додаткові примітки.</li>
+                    </ul>
+                    <p>Якщо обов’язковість поля в джерелі документації не вказана, у таблиці відображається прочерк, а не припущення.</p>
+                </div>
+                <div class="l-en">
+                    <p>All methods look the same, so the information you need is always easy to find. The page contains:</p>
+                    <ul>
+                        <li>the name, purpose, HTTP method and full address (endpoint);</li>
+                        <li>the Content-Type and the type of authorisation;</li>
+                        <li>request parameters and a field table: name, type, required flag, description, with nested objects and arrays clearly marked;</li>
+                        <li>a request example, a success response and an error response in JSON or XML, with syntax highlighting and a copy button;</li>
+                        <li>the list of HTTP status codes and additional notes.</li>
+                    </ul>
+                    <p>If the source documentation does not state whether a field is required, the table shows a dash rather than an assumption.</p>
+                </div>
+            </section>
+
+            <section class="guide-section" id="links">
+                <h2><span class="l-uk">Посилання</span><span class="l-en">Links</span></h2>
+                <div class="l-uk">
+                    <p>Кожна сторінка має власну адресу, що відповідає шляху в меню. Скопіюйте адресу з браузера, щоб поділитися конкретним методом. Кнопки «Назад» і «Вперед» браузера працюють як очікується.</p>
+                    <p>Також для кожного методу існує постійне посилання, яке не змінюється, навіть якщо автор переміщує метод в іншу частину дерева.</p>
+                </div>
+                <div class="l-en">
+                    <p>Each page has its own address that matches the path in the menu. Copy the address from the browser to share a specific method. The browser's Back and Forward buttons work as expected.</p>
+                    <p>Every method also has a permanent link that does not change even if the author moves the method to another part of the tree.</p>
+                </div>
+            </section>
+
+            <section class="guide-section" id="settings">
+                <h2><span class="l-uk">Мова та тема</span><span class="l-en">Language and theme</span></h2>
+                <div class="l-uk">
+                    <p>Мову інтерфейсу (українська або англійська) і тему (світла або темна) можна змінити на сторінці входу та в шапці документації. Вибір запам’ятовується.</p>
+                    <div class="guide-note">Мова змінює підписи інтерфейсу: кнопки, назви блоків, повідомлення. Назви, описи методів і приклади залишаються мовою, якою їх написав автор документації.</div>
+                </div>
+                <div class="l-en">
+                    <p>The interface language (Ukrainian or English) and the theme (light or dark) can be changed on the sign-in page and in the documentation header. Your choice is remembered.</p>
+                    <div class="guide-note">The language changes interface labels: buttons, block titles and messages. Names, method descriptions and examples stay in the language used by the documentation author.</div>
+                </div>
+            </section>
+
+            <section class="guide-section" id="pdf">
+                <h2><span class="l-uk">Експорт у PDF</span><span class="l-en">PDF export</span></h2>
+                <div class="l-uk">
+                    <p>Опубліковану документацію можна вивантажити у PDF форматі A4: уся документація, вибраний розділ або окремий метод. Документ формується обраною на сайті мовою, має титульну сторінку, зміст із номерами сторінок, колонтитули та той самий вигляд таблиць і блоків коду, що й на сайті.</p>
+                    <p>До PDF потрапляють лише опубліковані матеріали.</p>
+                </div>
+                <div class="l-en">
+                    <p>Published documentation can be exported to an A4 PDF: the whole documentation, a selected section or a single method. The document is generated in the language selected on the site and has a title page, a table of contents with page numbers, headers and footers, and the same look of tables and code blocks as the website.</p>
+                    <p>Only published material is included in the PDF.</p>
+                </div>
+            </section>
+
+            <section class="guide-section" id="rights">
+                <h2><span class="l-uk">Права та обмеження</span><span class="l-en">Permissions and limits</span></h2>
+                <table class="guide-table">
+                    <thead>
+                        <tr>
+                            <th><span class="l-uk">Користувач може</span><span class="l-en">A user can</span></th>
+                            <th><span class="l-uk">Користувач не може</span><span class="l-en">A user cannot</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="l-uk">Переглядати опубліковані розділи, групи, методи та сторінки.</span><span class="l-en">View published sections, groups, methods and pages.</span></td>
+                            <td><span class="l-uk">Бачити чернетки та неопубліковані зміни.</span><span class="l-en">See drafts and unpublished changes.</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="l-uk">Користуватися деревом, пошуком і постійними посиланнями.</span><span class="l-en">Use the tree, search and permanent links.</span></td>
+                            <td><span class="l-uk">Відкривати метод у стані «Оновлюється».</span><span class="l-en">Open a method that is being updated.</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="l-uk">Копіювати приклади запитів і відповідей.</span><span class="l-en">Copy request and response examples.</span></td>
+                            <td><span class="l-uk">Змінювати структуру, тексти, приклади та поля.</span><span class="l-en">Change the structure, texts, examples or fields.</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="l-uk">Змінювати мову та тему інтерфейсу.</span><span class="l-en">Change the interface language and theme.</span></td>
+                            <td><span class="l-uk">Керувати користувачами, проєктами та мовами.</span><span class="l-en">Manage users, projects and languages.</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="l-uk">Експортувати опубліковану документацію у PDF.</span><span class="l-en">Export published documentation to PDF.</span></td>
+                            <td><span class="l-uk">Відкривати адміністративну панель: вона недоступна для цієї ролі.</span><span class="l-en">Open the administration panel: it is not available for this role.</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="guide-section" id="security">
+                <h2><span class="l-uk">Безпека</span><span class="l-en">Security</span></h2>
+                <div class="l-uk">
+                    <ul>
+                        <li>Паролі зберігаються на сервері лише в захищеному (хешованому) вигляді.</li>
+                        <li>Сеанс автоматично завершується після 2 годин неактивності.</li>
+                        <li>Не передавайте свої облікові дані третім особам і завершуйте роботу на чужих пристроях.</li>
+                        <li>Під час перегляду документації жодні реальні дані не змінюються: система лише відображає описи.</li>
+                    </ul>
+                </div>
+                <div class="l-en">
+                    <ul>
+                        <li>Passwords are stored on the server only in protected (hashed) form.</li>
+                        <li>The session ends automatically after 2 hours of inactivity.</li>
+                        <li>Do not share your credentials with third parties and sign out on devices that are not yours.</li>
+                        <li>Browsing the documentation does not change any real data: the system only displays descriptions.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="guide-section" id="support">
+                <h2><span class="l-uk">Підтримка</span><span class="l-en">Support</span></h2>
+                <div class="l-uk">
+                    <p>З питань доступу, пароля або роботи з документацією скористайтеся кнопкою «Підтримка» внизу сторінки входу: у вікні вказані телефон і електронна пошта служби підтримки.</p>
+                </div>
+                <div class="l-en">
+                    <p>For questions about access, your password or working with the documentation, use the “Support” button at the bottom of the sign-in page: the window shows the phone number and e-mail address of the support team.</p>
+                </div>
+            </section>
+
+            <section class="guide-section" id="roadmap">
+                <h2><span class="l-uk">Подальший розвиток</span><span class="l-en">Roadmap</span></h2>
+                <div class="l-uk">
+                    <p>У наступних версіях планується тестування API безпосередньо з документації, експорт колекції Postman та перегляд історії змін методів. У поточну версію ці можливості не входять.</p>
+                </div>
+                <div class="l-en">
+                    <p>Future versions plan to add API testing directly from the documentation, Postman collection export and a change history for methods. These features are not part of the current version.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="guide-footer">
+        <span class="guide-footer-brand"><img src="assets/img/logo.png" alt="">API Atlas</span>
+        <span class="guide-footer-sep"></span>
+        <span>v0.1.0</span>
+        <span class="guide-footer-sep"></span>
+        <span>© <span id="guideYear"></span>. <span class="l-uk">Усі права захищено.</span><span class="l-en">All rights reserved.</span></span>
+    </footer>
+
+    <script src="assets/vendor/jquery/jquery-3.6.1.min.js"></script>
+    <script src="assets/js/pages/guide.js"></script>
+</body>
+</html>

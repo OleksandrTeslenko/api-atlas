@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>API Atlas — адмін-панель</title>
+    <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <script>
+        document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('atlas.theme') || 'light');
+        document.documentElement.classList.add('is-loading');
+    </script>
+    <noscript><style>html.is-loading body { opacity: 1; }</style></noscript>
+    <link rel="preload" as="image" href="assets/img/background.png">
+    <link rel="preload" as="font" type="font/woff" href="assets/fonts/inter/Inter-Regular.woff" crossorigin>
+    <link href="assets/css/base/fonts.css" rel="stylesheet">
+    <link href="assets/css/base/base.css" rel="stylesheet">
+    <link href="assets/css/components/dropdown.css" rel="stylesheet">
+    <link href="assets/css/components/notice.css" rel="stylesheet">
+    <link href="assets/css/components/modal.css" rel="stylesheet">
+    <link href="assets/css/components/shell.css" rel="stylesheet">
+    <link href="assets/css/pages/admin.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <div class="app-bg" aria-hidden="true"></div>
+    <header id="appHeader"></header>
+
+    <main class="adm">
+        <section class="adm-tree card-glass">
+            <div class="adm-tabs" role="tablist">
+                <button type="button" class="adm-tab active" data-view="projects" role="tab"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#box"></use></svg><span data-lang-text="tab_projects"></span></button>
+                <button type="button" class="adm-tab" data-view="access" id="tabAccessBtn" role="tab"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#user"></use></svg><span data-lang-text="tab_access"></span></button>
+            </div>
+
+            <div class="panel-scroll">
+                <div id="viewProjects">
+                    <label class="f-label" data-lang-text="project_label"></label>
+                    <div class="dd f-dd" id="projectSelect">
+                        <button type="button" class="dd-toggle" aria-haspopup="listbox" aria-expanded="false">
+                            <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#box"></use></svg>
+                            <span class="dd-label"></span>
+                            <svg class="icon dd-caret" aria-hidden="true"><use href="assets/img/icons.svg#chevron-down"></use></svg>
+                        </button>
+                        <ul class="dd-menu" role="listbox"></ul>
+                    </div>
+
+                    <div class="adm-actions">
+                        <button type="button" class="btn-line" id="btnNewProject">
+                            <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#plus"></use></svg>
+                            <span data-lang-text="new_project"></span>
+                        </button>
+                        <button type="button" class="btn-line" id="btnProjectSettings">
+                            <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#sliders"></use></svg>
+                            <span data-lang-text="project_settings"></span>
+                        </button>
+                    </div>
+
+                    <h2 class="adm-title" data-lang-text="tree_title"></h2>
+
+                    <div class="adm-actions">
+                        <button type="button" class="btn-line" data-add="section"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#folder"></use></svg><span data-lang-text="add_section"></span></button>
+                        <button type="button" class="btn-line" data-add="group"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#layers"></use></svg><span data-lang-text="add_group"></span></button>
+                        <button type="button" class="btn-line" data-add="page"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#file"></use></svg><span data-lang-text="add_page"></span></button>
+                        <button type="button" class="btn-line" data-add="endpoint"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#code"></use></svg><span data-lang-text="add_method"></span></button>
+                    </div>
+
+                    <p class="f-hint" data-lang-text="tree_hint"></p>
+                    <div id="editorTree"></div>
+
+                    <button type="button" class="link-reset" id="btnReset" data-lang-text="reset_demo"></button>
+                </div>
+
+                <div id="viewAccess" hidden>
+                    <div class="adm-actions adm-actions-top">
+                        <button type="button" class="btn-line" id="btnAddUser">
+                            <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#plus"></use></svg>
+                            <span data-lang-text="add_user"></span>
+                        </button>
+                    </div>
+
+                    <div id="userList"></div>
+
+                    <h2 class="adm-title" data-lang-text="roles_title"></h2>
+                    <div class="roles-legend" id="rolesLegend"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="adm-edit card-glass">
+            <div class="panel-scroll" id="editPanel"></div>
+        </section>
+    </main>
+
+    <footer id="appFooter"></footer>
+
+    <div class="overlay" id="projectOverlay" role="dialog" aria-modal="true">
+        <form class="modal-card support-card" id="projectForm" novalidate>
+            <button type="button" class="modal-close" id="closeProject" data-lang-title="close">
+                <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#close"></use></svg>
+            </button>
+            <h3 data-lang-text="new_project_title"></h3>
+            <p data-lang-text="new_project_text"></p>
+
+            <div class="f-group">
+                <label class="f-label" for="npName" data-lang-text="f_name"></label>
+                <input class="f-input" id="npName" autocomplete="off">
+            </div>
+
+            <div class="f-group">
+                <label class="f-label" for="npDescription" data-lang-text="f_description"></label>
+                <textarea class="f-input" id="npDescription" rows="4"></textarea>
+            </div>
+
+            <button type="submit" class="btn-main" data-lang-text="create"></button>
+        </form>
+    </div>
+
+    <script src="assets/vendor/jquery/jquery-3.6.1.min.js"></script>
+    <script src="assets/js/lang/common.lang.js"></script>
+    <script src="assets/js/lang/admin.lang.js"></script>
+    <script src="assets/js/mock/docs.mock.js"></script>
+    <script src="assets/js/common/store.js"></script>
+    <script src="assets/js/common/highlight.js"></script>
+    <script src="assets/js/common/app.js"></script>
+    <script src="assets/js/pages/admin.js"></script>
+</body>
+</html>

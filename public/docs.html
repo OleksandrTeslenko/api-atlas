@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uk" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>API Atlas — документація</title>
+    <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <script>
+        document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('atlas.theme') || 'light');
+        document.documentElement.classList.add('is-loading');
+    </script>
+    <noscript><style>html.is-loading body { opacity: 1; }</style></noscript>
+    <link rel="preload" as="image" href="assets/img/background.png">
+    <link rel="preload" as="font" type="font/woff" href="assets/fonts/inter/Inter-Regular.woff" crossorigin>
+    <link href="assets/css/base/fonts.css" rel="stylesheet">
+    <link href="assets/css/base/base.css" rel="stylesheet">
+    <link href="assets/css/components/dropdown.css" rel="stylesheet">
+    <link href="assets/css/components/notice.css" rel="stylesheet">
+    <link href="assets/css/components/modal.css" rel="stylesheet">
+    <link href="assets/css/components/shell.css" rel="stylesheet">
+    <link href="assets/css/pages/docs.css" rel="stylesheet">
+</head>
+<body class="docs-body">
+    <div class="app-bg" aria-hidden="true"></div>
+    <header id="appHeader"></header>
+
+    <aside class="docs-side" id="docsSide">
+        <div class="side-search">
+            <div class="sbox">
+                <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#search"></use></svg>
+                <input type="search" id="treeSearch" autocomplete="off" data-lang-ph="search_ph">
+                <kbd>/</kbd>
+            </div>
+
+            <div class="side-tools">
+                <button type="button" class="ibtn" id="expandAll" data-lang-title="expand_all"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#expand"></use></svg></button>
+                <button type="button" class="ibtn" id="collapseAll" data-lang-title="collapse_all"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#collapse"></use></svg></button>
+
+                <label class="preview-switch" id="previewSwitch" hidden>
+                    <input type="checkbox" id="previewToggle">
+                    <span class="track"></span>
+                    <span data-lang-text="preview"></span>
+                </label>
+            </div>
+        </div>
+
+        <nav class="side-tree" id="tree" aria-label="Documentation"></nav>
+        <div class="resizer" id="resizer"></div>
+    </aside>
+    <div class="docs-backdrop" id="docsBackdrop"></div>
+
+    <div class="docs-main" id="docsScroll">
+        <main id="view"></main>
+    </div>
+
+    <footer id="appFooter"></footer>
+
+    <script src="assets/vendor/jquery/jquery-3.6.1.min.js"></script>
+    <script src="assets/js/lang/common.lang.js"></script>
+    <script src="assets/js/lang/docs.lang.js"></script>
+    <script src="assets/js/mock/docs.mock.js"></script>
+    <script src="assets/js/common/store.js"></script>
+    <script src="assets/js/common/highlight.js"></script>
+    <script src="assets/js/common/app.js"></script>
+    <script src="assets/js/pages/docs.js"></script>
+</body>
+</html>

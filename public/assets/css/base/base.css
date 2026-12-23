@@ -1,0 +1,169 @@
+:root {
+    --primary: #03363d;
+    --primary-light: #bdd9d7;
+    --primary-dark: #02262b;
+    --accent: #3cc6c0;
+    --success: #16a34a;
+    --warning: #f59e0b;
+    --danger: #dc2626;
+    --white: #ffffff;
+    --radius: 16px;
+    --footer-height: 60px;
+    --font: 'Inter', 'Segoe UI', Roboto, sans-serif;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ------------ THEMES ------------ */
+
+[data-bs-theme="light"] {
+    --bg-gradient: linear-gradient(110deg, #03363d 0%, #2b6e74 36%, #8fbab8 66%, #e8f2f1 100%);
+    --bg-overlay: transparent;
+    --hero-text: #ffffff;
+    --hero-muted: rgba(255, 255, 255, .82);
+    --card-bg: linear-gradient(135deg, rgba(255, 255, 255, .46), rgba(255, 255, 255, .26));
+    --card-border: rgba(255, 255, 255, .55);
+    --card-shadow: 0 24px 60px rgba(3, 54, 61, .28);
+    --glass-edge: rgba(255, 255, 255, .4);
+    --text: #03363d;
+    --text-muted: #3d6165;
+    --field-bg: rgba(255, 255, 255, .55);
+    --field-border: rgba(3, 54, 61, .14);
+    --menu-bg: rgba(240, 248, 247, .98);
+    --menu-hover: rgba(189, 217, 215, .55);
+    --btn-bg: #03363d;
+    --btn-text: #ffffff;
+    --footer-bg: linear-gradient(180deg, rgba(3, 54, 61, .3), rgba(3, 54, 61, .14));
+    --footer-border: rgba(255, 255, 255, .2);
+    --footer-text: #ffffff;
+    --modal-bg: rgba(236, 245, 244, .74);
+    --scroll-track: #e4efee;
+    --scroll-thumb: #86b9b7;
+    --scroll-shadow: rgba(3, 54, 61, .22);
+}
+
+[data-bs-theme="dark"] {
+    --bg-gradient: linear-gradient(110deg, #011a1e 0%, #03363d 38%, #145158 70%, #2c7279 100%);
+    --bg-overlay: rgba(1, 26, 30, .55);
+    --hero-text: #ffffff;
+    --hero-muted: rgba(189, 217, 215, .85);
+    --card-bg: linear-gradient(135deg, rgba(3, 54, 61, .52), rgba(3, 54, 61, .3));
+    --card-border: rgba(189, 217, 215, .26);
+    --card-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+    --glass-edge: rgba(189, 217, 215, .3);
+    --text: #e7f2f1;
+    --text-muted: #9fc2c0;
+    --field-bg: rgba(189, 217, 215, .1);
+    --field-border: rgba(189, 217, 215, .24);
+    --menu-bg: rgba(4, 48, 55, .98);
+    --menu-hover: rgba(189, 217, 215, .16);
+    --btn-bg: #bdd9d7;
+    --btn-text: #03363d;
+    --footer-bg: linear-gradient(180deg, rgba(3, 54, 61, .42), rgba(3, 54, 61, .22));
+    --footer-border: rgba(189, 217, 215, .14);
+    --footer-text: #e7f2f1;
+    --modal-bg: rgba(4, 48, 55, .78);
+    --scroll-track: #0a3037;
+    --scroll-thumb: #3f8f93;
+    --scroll-shadow: rgba(0, 0, 0, .4);
+}
+
+/* ------------ BASE ------------ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    background-color: var(--primary);
+}
+
+html.is-loading {
+    overflow: hidden;
+}
+
+body {
+    width: 100%;
+    min-height: 100%;
+    font-family: var(--font);
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    transition: opacity .45s ease;
+}
+
+html.is-loading body {
+    opacity: 0;
+}
+
+button,
+input {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.icon {
+    width: 1.25em;
+    height: 1.25em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ------------ SCROLLBAR ------------ */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 6px var(--scroll-shadow);
+    border-radius: 6px;
+    background-color: var(--scroll-track);
+}
+
+*::-webkit-scrollbar-thumb {
+    -webkit-box-shadow: inset 0 0 6px var(--scroll-shadow);
+    border-radius: 10px;
+    background-color: var(--scroll-thumb);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

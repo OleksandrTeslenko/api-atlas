@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="uk" data-bs-theme="light" data-title-uk="API Atlas — Правила формату" data-title-en="API Atlas — Format rules">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>API Atlas — Правила формату</title>
+    <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <script>
+        document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('atlas.theme') || 'light');
+        document.documentElement.setAttribute('lang', localStorage.getItem('atlas.lang') || 'uk');
+    </script>
+    <link href="assets/css/base/fonts.css" rel="stylesheet">
+    <link href="assets/css/base/base.css" rel="stylesheet">
+    <link href="assets/css/components/dropdown.css" rel="stylesheet">
+    <link href="assets/css/pages/guide.css" rel="stylesheet">
+</head>
+<body>
+    <header class="guide-header">
+        <a class="guide-brand" href="admin.html"><img src="assets/img/logo.png" alt="">API Atlas</a>
+        <span class="guide-doc"><span class="l-uk">Правила формату</span><span class="l-en">Format rules</span></span>
+
+        <div class="guide-tools">
+            <a class="guide-btn" id="guideBack" href="admin.html"><span class="l-uk"></span><span class="l-en"></span></a>
+            <div class="dd dd-compact" id="langSelect">
+                <button type="button" class="dd-toggle" aria-haspopup="listbox" aria-expanded="false">
+                    <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#globe"></use></svg>
+                    <span class="dd-label"></span>
+                    <svg class="icon dd-caret" aria-hidden="true"><use href="assets/img/icons.svg#chevron-down"></use></svg>
+                </button>
+                <ul class="dd-menu" role="listbox"></ul>
+            </div>
+            <button type="button" class="guide-btn" id="guideTheme" aria-label="Theme">
+                <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#moon"></use></svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="guide-wrap">
+        <nav class="guide-toc" aria-label="Contents">
+            <b><span class="l-uk">Зміст</span><span class="l-en">Contents</span></b>
+            <a href="#general"><span class="l-uk">Загальні принципи</span><span class="l-en">General principles</span></a>
+            <a href="#names"><span class="l-uk">Назви полів</span><span class="l-en">Field names</span></a>
+            <a href="#json"><span class="l-uk">JSON-приклад</span><span class="l-en">JSON example</span></a>
+            <a href="#schema"><span class="l-uk">JSON Schema</span><span class="l-en">JSON Schema</span></a>
+            <a href="#xml"><span class="l-uk">XML з атрибутами опису</span><span class="l-en">XML with description attributes</span></a>
+            <a href="#types"><span class="l-uk">Типи даних</span><span class="l-en">Data types</span></a>
+            <a href="#required"><span class="l-uk">Обов’язковість</span><span class="l-en">Required flag</span></a>
+            <a href="#security"><span class="l-uk">Безпека та обмеження</span><span class="l-en">Security and limits</span></a>
+        </nav>
+
+        <main class="guide-article">
+            <div class="guide-title">
+                <h1><span class="l-uk">Правила формату прикладів JSON і XML</span><span class="l-en">Format rules for JSON and XML examples</span></h1>
+                <p class="l-uk">За цими правилами система автоматично читатиме приклади й формуватиме таблиці полів: назва, тип, обов’язковість, опис. Правила розширюватимуться за потреби.</p>
+                <p class="l-en">The system will read examples by these rules and build field tables automatically: name, type, required flag, description. The rules will be extended as needed.</p>
+            </div>
+
+            <section class="guide-section" id="general">
+                <h2><span class="l-uk">Загальні принципи</span><span class="l-en">General principles</span></h2>
+                <div class="l-uk">
+                    <ul>
+                        <li>Кодування лише UTF-8.</li>
+                        <li>Приклад описує структуру даних. Чого немає в джерелі, система не вигадує: невідома обов’язковість і відсутній опис залишаються порожніми.</li>
+                        <li>Назви полів зберігаються точно так, як записані в прикладі.</li>
+                        <li>Значення в XML завжди читаються як текст, тому ідентифікатори з ведучими нулями (<code>000123</code>) не втрачають їх.</li>
+                        <li>Вміст прикладів ніколи не виконується.</li>
+                    </ul>
+                </div>
+                <div class="l-en">
+                    <ul>
+                        <li>UTF-8 encoding only.</li>
+                        <li>An example describes the data structure. The system does not invent what the source does not state: an unknown required flag and a missing description stay empty.</li>
+                        <li>Field names are stored exactly as written in the example.</li>
+                        <li>Values in XML are always read as text, so identifiers with leading zeros (<code>000123</code>) keep them.</li>
+                        <li>The content of examples is never executed.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="guide-section" id="names">
+                <h2><span class="l-uk">Назви полів</span><span class="l-en">Field names</span></h2>
+                <div class="l-uk"><p>Ключі в JSON пишуться у форматі camelCase, відповідні теги в XML у форматі UPPER_SNAKE_CASE.</p></div>
+                <div class="l-en"><p>JSON keys are written in camelCase, the matching XML tags in UPPER_SNAKE_CASE.</p></div>
+                <table class="guide-table">
+                    <thead><tr><th>JSON</th><th>XML</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>filialCode</code></td><td><code>&lt;FILIAL_CODE&gt;</code></td></tr>
+                        <tr><td><code>orderId</code></td><td><code>&lt;ORDER_ID&gt;</code></td></tr>
+                        <tr><td><code>weightKg</code></td><td><code>&lt;WEIGHT_KG&gt;</code></td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="guide-section" id="json">
+                <h2><span class="l-uk">JSON-приклад</span><span class="l-en">JSON example</span></h2>
+                <div class="l-uk">
+                    <p>З прикладу JSON можна визначити назви полів, типи значень, вкладеність і масиви. Обов’язковість та опис із нього визначити неможливо, для них використовується JSON Schema.</p>
+                </div>
+                <div class="l-en">
+                    <p>A JSON example reveals field names, value types, nesting and arrays. It cannot reveal the required flag or a description: use JSON Schema for them.</p>
+                </div>
+                <pre class="guide-code">{
+    "orderId": "000123",
+    "clientId": 4821,
+    "weightKg": 18450.5,
+    "comment": null,
+    "stops": [
+        { "type": "pickup", "cityId": 12 }
+    ]
+}</pre>
+            </section>
+
+            <section class="guide-section" id="schema">
+                <h2>JSON Schema</h2>
+                <div class="l-uk">
+                    <p>Підтримуються властивості: <code>type</code>, <code>properties</code>, <code>required</code>, <code>description</code>, <code>items</code>, <code>enum</code>, <code>format</code>, <code>nullable</code> (або тип <code>null</code>), <code>additionalProperties</code> та посилання <code>$ref</code>.</p>
+                </div>
+                <div class="l-en">
+                    <p>Supported keywords: <code>type</code>, <code>properties</code>, <code>required</code>, <code>description</code>, <code>items</code>, <code>enum</code>, <code>format</code>, <code>nullable</code> (or the <code>null</code> type), <code>additionalProperties</code> and <code>$ref</code> references.</p>
+                </div>
+                <pre class="guide-code">{
+    "type": "object",
+    "required": ["orderId"],
+    "properties": {
+        "orderId": { "type": "string", "description": "Order identifier" },
+        "status": { "type": "string", "enum": ["new", "done"] }
+    },
+    "additionalProperties": false
+}</pre>
+            </section>
+
+            <section class="guide-section" id="xml">
+                <h2><span class="l-uk">XML з атрибутами опису</span><span class="l-en">XML with description attributes</span></h2>
+                <div class="l-uk">
+                    <p>Поле описується службовими атрибутами на елементі. Вони потрібні лише для імпорту: у прикладі, який бачить читач, ці атрибути прибираються.</p>
+                </div>
+                <div class="l-en">
+                    <p>A field is described by service attributes on its element. They are only needed for import: readers see the example without them.</p>
+                </div>
+                <table class="guide-table">
+                    <thead>
+                        <tr>
+                            <th><span class="l-uk">Атрибут</span><span class="l-en">Attribute</span></th>
+                            <th><span class="l-uk">Значення</span><span class="l-en">Meaning</span></th>
+                            <th><span class="l-uk">Допустимі значення</span><span class="l-en">Allowed values</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>type</code></td><td><span class="l-uk">Тип поля</span><span class="l-en">Field type</span></td><td><code>string</code>, <code>integer</code>, <code>float</code>, <code>boolean</code>, <code>object</code>, <code>array</code></td></tr>
+                        <tr><td><code>required</code></td><td><span class="l-uk">Обов’язковість</span><span class="l-en">Required flag</span></td><td><code>1</code>, <code>true</code>, <code>yes</code> / <code>0</code>, <code>false</code>, <code>no</code></td></tr>
+                        <tr><td><code>description</code></td><td><span class="l-uk">Опис поля</span><span class="l-en">Field description</span></td><td><span class="l-uk">Довільний текст</span><span class="l-en">Free text</span></td></tr>
+                        <tr><td><code>enum</code></td><td><span class="l-uk">Перелік значень</span><span class="l-en">List of values</span></td><td><code>A|B|C</code> (<span class="l-uk">розділювач</span><span class="l-en">separator</span> <code>|</code>)</td></tr>
+                        <tr><td><code>format</code></td><td><span class="l-uk">Формат значення</span><span class="l-en">Value format</span></td><td><code>date</code>, <code>date-time</code>, <code>uuid</code>, <code>email</code> …</td></tr>
+                        <tr><td><code>default</code></td><td><span class="l-uk">Значення за замовчуванням</span><span class="l-en">Default value</span></td><td><span class="l-uk">Довільне значення</span><span class="l-en">Any value</span></td></tr>
+                    </tbody>
+                </table>
+                <pre class="guide-code">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;CARS&gt;
+    &lt;CAR&gt;
+        &lt;NUMBER_CAR type="string" required="1" description="Number of the car"&gt;АІ1401ЕІ&lt;/NUMBER_CAR&gt;
+        &lt;WEIGHT_CAR type="float"&gt;20000&lt;/WEIGHT_CAR&gt;
+        &lt;GAS_CAR type="integer" enum="0|1"&gt;1&lt;/GAS_CAR&gt;
+    &lt;/CAR&gt;
+&lt;/CARS&gt;</pre>
+                <div class="l-uk">
+                    <ul>
+                        <li>XML має бути коректним: значення атрибутів завжди в лапках (<code>required="1"</code>, а не <code>required=1</code>).</li>
+                        <li>Елемент із вкладеними елементами має тип <code>object</code>; елемент, що повторюється, має тип <code>array</code>.</li>
+                        <li>Якщо <code>type</code> не вказано, тип визначається за значенням, і поле позначається як визначене автоматично.</li>
+                    </ul>
+                </div>
+                <div class="l-en">
+                    <ul>
+                        <li>The XML must be well-formed: attribute values are always quoted (<code>required="1"</code>, not <code>required=1</code>).</li>
+                        <li>An element with nested elements is an <code>object</code>; a repeated element is an <code>array</code>.</li>
+                        <li>If <code>type</code> is missing, the type is guessed from the value and the field is marked as detected automatically.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="guide-section" id="types">
+                <h2><span class="l-uk">Типи даних</span><span class="l-en">Data types</span></h2>
+                <table class="guide-table">
+                    <thead>
+                        <tr><th><span class="l-uk">Тип</span><span class="l-en">Type</span></th><th><span class="l-uk">Опис</span><span class="l-en">Description</span></th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>string</code></td><td><span class="l-uk">Текст, зокрема ідентифікатори з ведучими нулями</span><span class="l-en">Text, including identifiers with leading zeros</span></td></tr>
+                        <tr><td><code>integer</code></td><td><span class="l-uk">Ціле число</span><span class="l-en">Whole number</span></td></tr>
+                        <tr><td><code>float</code> / <code>number</code></td><td><span class="l-uk">Число з десятковою частиною</span><span class="l-en">Number with a fractional part</span></td></tr>
+                        <tr><td><code>boolean</code></td><td><span class="l-uk">Так або ні</span><span class="l-en">True or false</span></td></tr>
+                        <tr><td><code>object</code></td><td><span class="l-uk">Вкладений об’єкт</span><span class="l-en">Nested object</span></td></tr>
+                        <tr><td><code>array</code></td><td><span class="l-uk">Список елементів</span><span class="l-en">List of items</span></td></tr>
+                        <tr><td><code>null</code></td><td><span class="l-uk">Порожнє значення</span><span class="l-en">Empty value</span></td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="guide-section" id="required">
+                <h2><span class="l-uk">Обов’язковість</span><span class="l-en">Required flag</span></h2>
+                <div class="l-uk">
+                    <p>Таблиця показує три стани: «Так», «Ні» та прочерк «—». Прочерк означає, що джерело не повідомило, чи є поле обов’язковим. Систему не змушують вгадувати.</p>
+                </div>
+                <div class="l-en">
+                    <p>The table shows three states: “Yes”, “No” and a dash “—”. The dash means the source does not say whether the field is required. The system is never forced to guess.</p>
+                </div>
+            </section>
+
+            <section class="guide-section" id="security">
+                <h2><span class="l-uk">Безпека та обмеження</span><span class="l-en">Security and limits</span></h2>
+                <div class="l-uk">
+                    <ul>
+                        <li>XML із оголошенням <code>DOCTYPE</code> та зовнішніми сутностями відхиляється (захист від XXE).</li>
+                        <li>Розмір одного файлу приклада не більший за 1 МБ.</li>
+                        <li>Імпортовані дані перевіряються до збереження й ніколи не виконуються.</li>
+                    </ul>
+                </div>
+                <div class="l-en">
+                    <ul>
+                        <li>XML with a <code>DOCTYPE</code> declaration and external entities is rejected (XXE protection).</li>
+                        <li>A single example file may not exceed 1 MB.</li>
+                        <li>Imported data is validated before saving and is never executed.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="guide-footer">
+        <span class="guide-footer-brand"><img src="assets/img/logo.png" alt="">API Atlas</span>
+        <span class="guide-footer-sep"></span>
+        <span>v0.1.0</span>
+        <span class="guide-footer-sep"></span>
+        <span>© <span id="guideYear"></span>. <span class="l-uk">Усі права захищено.</span><span class="l-en">All rights reserved.</span></span>
+    </footer>
+
+    <script src="assets/vendor/jquery/jquery-3.6.1.min.js"></script>
+    <script src="assets/js/pages/guide.js"></script>
+</body>
+</html>
